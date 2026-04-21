@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Svetlana Rîcova — Nutriție bazată pe dovezi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..900,0..100,0..1;1,9..144,200..900,0..100,0..1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EFE6;
+    --bg-warm: #EDE5D3;
+    --ink: #1F2420;
+    --ink-soft: #4A5048;
+    --forest: #1E3A2F;
+    --forest-deep: #132620;
+    --terracotta: #B85C3C;
+    --line: #D4CBB8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgba(244, 239, 230, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212, 203, 184, 0.4);
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  nav .brand .dr {
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 14px;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  nav ul a {
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.25s;
+  }
+
+  nav ul a:hover { color: var(--forest-deep); }
+
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--terracotta);
+    transition: width 0.3s ease;
+  }
+
+  nav ul a:hover::after { width: 100%; }
+
+  nav .cta {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--forest-deep);
+    padding: 10px 20px;
+    border: 1px solid var(--forest-deep);
+    border-radius: 100px;
+    transition: all 0.25s;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  nav .cta:hover {
+    background: var(--forest-deep);
+    color: var(--bg);
+  }
+
+  /* LAYOUT */
+  section {
+    padding: 140px 48px 120px;
+    position: relative;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--terracotta);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding-top: 180px;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 7.5vw, 108px);
+    line-height: 0.96;
+    letter-spacing: -0.028em;
+    color: var(--forest-deep);
+    font-variation-settings: "SOFT" 30;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 300;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .hero .lead {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--forest-deep);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: var(--terracotta);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary .arrow {
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--forest-deep);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    padding: 16px 0;
+  }
+
+  .btn-ghost:hover { color: var(--terracotta); }
+
+  /* Hero mark */
+  .hero-mark {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-mark-bg {
+    width: min(460px, 100%);
+    aspect-ratio: 1;
+    background: var(--forest-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 40px 80px -20px rgba(19, 38, 32, 0.35);
+  }
+
+  .hero-mark-bg svg {
+    width: 70%;
+    height: 70%;
+    overflow: visible;
+  }
+
+  .hero-mark-orbit {
+    position: absolute;
+    inset: -40px;
+    border: 1px dashed rgba(19, 38, 32, 0.2);
+    border-radius: 50%;
+    animation: spin 60s linear infinite;
+  }
+
+  .hero-mark-orbit::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: -4px;
+    width: 8px; height: 8px;
+    background: var(--terracotta);
+    border-radius: 50%;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-meta-strip {
+    position: absolute;
+    bottom: 48px;
+    left: 48px; right: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .hero-meta-strip .scroll {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .hero-meta-strip .scroll::after {
+    content: '';
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, var(--terracotta), transparent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.6); }
+  }
+
+  /* APPROACH */
+  .approach {
+    background: var(--forest-deep);
+    color: var(--bg);
+    border-radius: 0;
+  }
+
+  .approach .eyebrow { color: rgba(244, 239, 230, 0.6); }
+  .approach .eyebrow::before { background: #D89A7F; }
+
+  .approach h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--bg);
+    max-width: 860px;
+    margin-bottom: 80px;
+    font-variation-settings: "SOFT" 30;
+  }
+
+  .approach h2 em {
+    font-style: italic;
+    color: #D89A7F;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(244, 239, 230, 0.12);
+  }
+
+  .approach-item {
+    background: var(--forest-deep);
+    padding: 48px 40px 40px;
+  }
+
+  .approach-item .num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 40px;
+    color: #D89A7F;
+    line-height: 1;
+    margin-bottom: 28px;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .approach-item h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    color: var(--bg);
+  }
+
+  .approach-item p {
+    font-size: 15px;
+    color: rgba(244, 239, 230, 0.7);
+    line-height: 1.55;
+  }
+
+  /* SERVICES */
+  .services h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--forest-deep);
+    max-width: 820px;
+    margin-bottom: 72px;
+    font-variation-settings: "SOFT" 30;
+  }
+
+  .services h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .service-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .service {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 80px 1.5fr 1fr auto;
+    gap: 32px;
+    align-items: center;
+    cursor: pointer;
+    transition: padding 0.3s, background 0.3s;
+    margin: 0 -16px;
+    padding: 40px 16px;
+  }
+
+  .service:hover {
+    background: var(--bg-warm);
+  }
+
+  .service .s-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .service h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    color: var(--forest-deep);
+    transition: transform 0.3s;
+  }
+
+  .service:hover h3 { transform: translateX(8px); }
+
+  .service .s-desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .service .s-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 18px;
+    color: var(--forest-deep);
+    white-space: nowrap;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .service .s-price strong {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--forest-deep);
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--bg-warm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-portrait {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--forest-deep), var(--forest));
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+  }
+
+  .about-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(216, 154, 127, 0.25), transparent 60%);
+  }
+
+  .about-portrait-label {
+    position: relative;
+    z-index: 1;
+    color: var(--bg);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0.7;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .about-portrait-mono {
+    position: absolute;
+    top: 32px; right: 32px;
+    width: 60px; height: 60px;
+  }
+
+  .about h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--forest-deep);
+    margin-bottom: 32px;
+    font-variation-settings: "SOFT" 30;
+  }
+
+  .about h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .about p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    max-width: 560px;
+  }
+
+  .about-credentials {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cred dt {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 32px;
+    color: var(--forest-deep);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .cred dt em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .cred dd {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* FAQ */
+  .faq h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--forest-deep);
+    margin-bottom: 72px;
+    font-variation-settings: "SOFT" 30;
+    max-width: 800px;
+  }
+
+  .faq h2 em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .faq-list {
+    max-width: 900px;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item:last-child { border-bottom: 1px solid var(--line); }
+
+  .faq-question {
+    width: 100%;
+    padding: 28px 0;
+    background: none;
+    border: none;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--forest-deep);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    transition: color 0.2s;
+  }
+
+  .faq-question:hover { color: var(--terracotta); }
+
+  .faq-question .plus {
+    width: 28px; height: 28px;
+    border: 1px solid var(--ink-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    transition: all 0.3s;
+  }
+
+  .faq-item.open .plus {
+    transform: rotate(45deg);
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: var(--bg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-item.open .faq-answer { max-height: 320px; }
+
+  .faq-answer-inner {
+    padding: 0 0 32px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 680px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--forest-deep);
+    color: var(--bg);
+    text-align: center;
+    padding: 140px 48px;
+  }
+
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(44px, 6vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--bg);
+    margin-bottom: 28px;
+    font-variation-settings: "SOFT" 40;
+  }
+
+  .cta-section h2 em {
+    font-style: italic;
+    color: #D89A7F;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .cta-section p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    color: rgba(244, 239, 230, 0.65);
+    margin-bottom: 48px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  .cta-section .btn-primary {
+    background: var(--bg);
+    color: var(--forest-deep);
+  }
+
+  .cta-section .btn-primary:hover {
+    background: var(--terracotta);
+    color: var(--bg);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 48px 40px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    max-width: 320px;
+    line-height: 1.55;
+  }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a:hover { color: var(--terracotta); }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .footer-bottom em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--terracotta);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
+  /* Intro */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero .eyebrow, .hero h1, .hero .lead, .hero-cta, .hero-mark {
+    animation: fadeUp 1s ease-out backwards;
+  }
+  .hero .eyebrow { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero .lead { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.55s; }
+  .hero-mark { animation-delay: 0.7s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    nav ul { display: none; }
+    section { padding: 100px 24px 80px; }
+    .hero { padding-top: 120px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-mark-bg { max-width: 320px; margin: 0 auto; }
+    .hero-meta-strip { display: none; }
+    .approach-grid { grid-template-columns: 1fr; }
+    .service { grid-template-columns: 50px 1fr; gap: 16px; }
+    .service .s-desc, .service .s-price { grid-column: 2; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-credentials { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="dr">Dr.</span>Svetlana Rîcova</div>
+  <ul>
+    <li><a href="#approach">Abordare</a></li>
+    <li><a href="#services">Consultații</a></li>
+    <li><a href="#about">Despre</a></li>
+    <li><a href="#faq">Întrebări</a></li>
+  </ul>
+  <a href="#cta" class="cta">Programează consultația</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Nutriție medicală · București · Online</div>
+        <h1>Nutriția ta,<br>scrisă pe baza <em>analizelor tale.</em></h1>
+        <p class="lead">Consultații personalizate cu doctor-nutriționist. Fără diete la modă, fără restricții inutile — doar un plan construit din datele tale medicale, stilul de viață și ritmul în care poți trăi.</p>
+        <div class="hero-cta">
+          <a href="#cta" class="btn btn-primary">
+            Programează consultația
+            <span class="arrow">→</span>
+          </a>
+          <a href="#approach" class="btn btn-ghost">cum lucrez ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-mark">
+        <div class="hero-mark-bg">
+          <div class="hero-mark-orbit"></div>
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <text x="100" y="118" text-anchor="middle"
+                  font-family="Fraunces, serif"
+                  font-size="88"
+                  font-weight="300"
+                  fill="#F4EFE6"
+                  letter-spacing="-4"
+                  style="font-variation-settings: 'SOFT' 50;">SR</text>
+            <path d="M 62 140 Q 100 152 138 140" stroke="#B85C3C" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <circle cx="62" cy="140" r="1.8" fill="#B85C3C"/>
+            <text x="100" y="175" text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-size="8"
+                  letter-spacing="4"
+                  fill="#F4EFE6"
+                  opacity="0.5">MMXXVI</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta-strip">
+      <div>MD · PFA · RO / MD</div>
+      <div class="scroll">descoperă</div>
+      <div>Abordare bazată pe dovezi</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="eyebrow">Abordare · 01</div>
+    <h2>Nu vând transformări.<br>Propun <em>protocoale.</em></h2>
+
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="num">i</div>
+        <h3>Analize, nu presupuneri</h3>
+        <p>Pornim de la date: analize de sânge, istoric medical, medicația curentă. Planul se construiește pe fapte, nu pe tendințe.</p>
+      </div>
+      <div class="approach-item">
+        <div class="num">ii</div>
+        <h3>Planul care se potrivește vieții tale</h3>
+        <p>Program, buget, preferințe culturale, capacitate de gătit. Un plan pe care nu-l poți urma nu ajută pe nimeni.</p>
+      </div>
+      <div class="approach-item">
+        <div class="num">iii</div>
+        <h3>Reevaluare, nu abandon</h3>
+        <p>Corpul se schimbă, viața se schimbă. Revenim la plan la 4–8 săptămâni și îl ajustăm — împreună.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Consultații · 02</div>
+    <h2>Patru formate. <em>Același standard.</em></h2>
+
+    <div class="service-list">
+      <div class="service">
+        <span class="s-num">№ 01</span>
+        <h3>Consultație inițială</h3>
+        <p class="s-desc">60 min · evaluare completă, analiza analizelor, definirea obiectivelor, primul plan nutrițional personalizat.</p>
+        <div class="s-price">de la <strong>350 lei</strong></div>
+      </div>
+      <div class="service">
+        <span class="s-num">№ 02</span>
+        <h3>Reevaluare</h3>
+        <p class="s-desc">30 min · ajustarea planului pe baza progresului, rezultatelor și a ce funcționează în practică.</p>
+        <div class="s-price">de la <strong>180 lei</strong></div>
+      </div>
+      <div class="service">
+        <span class="s-num">№ 03</span>
+        <h3>Pachet trimestrial</h3>
+        <p class="s-desc">3 luni · consultație inițială + 3 reevaluări + mesagerie pe parcurs. Recomandat pentru obiective pe termen lung.</p>
+        <div class="s-price">de la <strong>1.100 lei</strong></div>
+      </div>
+      <div class="service">
+        <span class="s-num">№ 04</span>
+        <h3>Nutriție clinică</h3>
+        <p class="s-desc">Pentru diabet, patologii digestive, pre/post-operator. Colaborare cu medicul curant.</p>
+        <div class="s-price"><em>la cerere</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="eyebrow">Despre · 03</div>
+    <div class="about-grid">
+      <div class="about-portrait">
+        <svg class="about-portrait-mono" viewBox="0 0 200 200">
+          <text x="100" y="130" text-anchor="middle" font-family="Fraunces, serif" font-size="100" font-weight="300" fill="#F4EFE6" letter-spacing="-5" style="font-variation-settings: 'SOFT' 50;">SR</text>
+          <path d="M 65 148 Q 100 158 135 148" stroke="#B85C3C" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="about-portrait-label">portret · foto aici</span>
+      </div>
+      <div>
+        <h2>Doctor înainte<br>de toate, <em>nutriționist prin vocație.</em></h2>
+        <p>Sunt medic absolvent al facultății de medicină, cu practică activă și specializare suplimentară în nutriție. Lucrez cu pacienții online, din București și din Republica Moldova, de peste cinci ani.</p>
+        <p>Cred că nutriția este o conversație lungă cu propriul corp — nu o dietă care începe luni și se termină vineri. De aceea nu promit kilograme în 30 de zile. Promit o relație cu mâncarea care rezistă.</p>
+
+        <dl class="about-credentials">
+          <div class="cred">
+            <dt>5<em>+</em></dt>
+            <dd>ani de practică</dd>
+          </div>
+          <div class="cred">
+            <dt>MD</dt>
+            <dd>formare medicală</dd>
+          </div>
+          <div class="cred">
+            <dt>RO<em>·</em>MD</dt>
+            <dd>consultații în română și rusă</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Întrebări · 04</div>
+    <h2>Ce vreau <em>să știi</em> înainte să ne vedem.</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          Cum decurge prima consultație?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Durează 60 de minute. Trecem împreună prin analizele tale recente (idealcu valorile din ultimele 3 luni), istoricul medical, medicația, programul zilnic și obiectivul. La final primești un plan nutrițional scris, adaptat săptămânii tale reale.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Am nevoie să fac analize înainte?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Recomand: hemoleucograma, glicemia, profil lipidic, TSH, vitamina D, feritina. Dacă nu ai analize recente, discutăm la prima ședință ce merită făcut și în ce ordine.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Ajuți și la slăbit?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Da, dar nu prin diete restrictive. Lucrăm la un deficit caloric sustenabil, cu accent pe saturație și pe nutrienți. Dacă obiectivul tău este „minus 10 kg în 30 de zile", nu sunt persoana potrivită. Dacă vrei o schimbare care să dureze, hai să vorbim.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Consulți și online?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Majoritatea consultațiilor sunt online, prin Zoom sau Google Meet. Funcționează la fel de bine ca cele fizice, mai ales pentru urmărire pe termen lung. Pentru pacienții din București, programez și întâlniri în persoană.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Vorbesc doar română?
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Consult în română, rusă și engleză. Pacienții din Republica Moldova sunt bineveniți — consultațiile se desfășoară online.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2>Primul pas <em>e o conversație.</em></h2>
+  <p>Programează o consultație inițială. Dacă nu suntem potriviți, îți spun direct.</p>
+  <a href="mailto:contact@ricova.md" class="btn btn-primary">
+    Scrie-mi
+    <span class="arrow">→</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand"><em style="font-style: italic; color: var(--terracotta); font-variation-settings: 'SOFT' 100, 'WONK' 1;">Dr.</em> Svetlana Rîcova</div>
+      <p>Nutriție medicală bazată pe dovezi. Consultații online și în București.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@ricova.md">contact@ricova.md</a></li>
+        <li>+40 · · · · · · · ·</li>
+        <li>București / Online</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Urmărește</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Termeni</a></li>
+        <li><a href="#">Confidențialitate</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Dr. Svetlana Rîcova · PFA · CUI · · · · · · · ·</div>
+    <div>identitate <em>·</em> v1</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Open first FAQ by default
+  document.querySelector('.faq-item')?.classList.add('open');
+</script>
+
+</body>
+</html>
